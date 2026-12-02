@@ -11,8 +11,9 @@ API keys authenticate the Orbit CLI, the Terraform provider, and direct calls to
 1. Click **Create key**.
 2. Name it after what will use it, such as `CI — GitHub Actions`.
 3. Choose an expiration: 30 days, 90 days, 1 year, or never. Shorter is safer; CI systems can rotate keys automatically.
-4. Tick the scopes it needs. Prefer read scopes; a deploy key needs only `deployments:write` and `projects:read`.
-5. Click **Create key**.
+4. Optionally, list the addresses the key may be used from under **Allowed IP ranges**, one IPv4 or IPv6 CIDR per line (for example `203.0.113.0/24`). Leave it empty to allow any address.
+5. Tick the scopes it needs. Prefer read scopes; a deploy key needs only `deployments:write` and `projects:read`.
+6. Click **Create key**.
 
 Orbit then shows the full key once. Copy it into your secret manager before closing the dialog; after that only the prefix (`orb_live_4kQ2`) is visible anywhere.
 
@@ -35,6 +36,10 @@ Anyone holding a key can act with its scopes. Never commit keys to a repository 
 | `*` | Everything. Only for local development keys with short expirations |
 
 Keys carry the `orb_live_` prefix for production or `orb_test_` for the sandbox environment.
+
+## Allowed IP ranges
+
+When a key has allowed IP ranges, Orbit rejects requests from any other address with a `403` status code. Restrict keys used by CI runners or servers with fixed egress addresses so a leaked key can't be used from elsewhere.
 
 ## Using a key
 

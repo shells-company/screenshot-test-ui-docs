@@ -28,6 +28,22 @@ A progress bar per quota. Bars turn amber at 90% so you can act before hitting a
 
 Email alerts fire at 80% and 100% of any quota; configure them in [Settings → Notifications](/organization/settings#notifications).
 
+## Spend limits
+
+Spend limits cap how much overage your organization and each project can accrue in a month. Click **Spend limits** in the **Usage** page header to open them.
+
+<Frame caption="The Spend limits page. Set the organization limit on the left and an optional limit for each project in the table.">
+  <img src="/images/screenshots/usage-spend-limits.png" alt="The Spend limits page with the Organization limit card (monthly limit, email alert threshold, and hard cap switch) next to a table of projects with spend this period and a monthly limit field for each" />
+</Frame>
+
+| Setting | What it does |
+| --- | --- |
+| **Monthly limit (USD)** | The most overage the organization can accrue across all projects in a month. |
+| **Email alert at** | Sends an email when overage reaches 50%, 80%, or 100% of the limit. |
+| **Hard cap** | Once the limit is reached, pauses deployments and returns `402` for metered requests. |
+
+The project table lists **Spent this period** for each project. Enter a **Monthly limit (USD)** to cap a single project, or leave it empty for **No limit**. Click **Save limits** to apply your changes.
+
 ## Per-project breakdown
 
 The table at the bottom attributes requests, bandwidth, build minutes, and cost to each project so you can see which service drives spend. Paused projects and projects with no traffic are hidden.
